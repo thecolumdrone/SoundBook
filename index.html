@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundBook — Pronunciation Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="hero-art-wrap">
+        <img
+          src="assets/voxel-hero.jpg"
+          alt="Isometric voxel storybook illustration"
+          class="hero-art"
+        />
+      </div>
+      <div class="header-text">
+        <h1>SoundBook</h1>
+        <p class="subtitle">Type any word or phrase and listen at your own pace.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="row-between">
+        <label for="text-input" class="label">Word or phrase</label>
+        <span id="char-count" class="muted">0 / 500</span>
+      </div>
+
+      <textarea
+        id="text-input"
+        rows="4"
+        maxlength="500"
+        placeholder="Type a word, sentence, or reading passage..."
+      ></textarea>
+
+      <div class="examples" aria-label="Example phrases">
+        <span class="examples-label">Try:</span>
+        <button type="button" class="chip" data-text="Pronunciation">Pronunciation</button>
+        <button type="button" class="chip" data-text="Through, thorough, and thought.">Through, thorough, and thought.</button>
+        <button type="button" class="chip" data-text="She sells seashells by the seashore.">She sells seashells...</button>
+        <button type="button" class="chip" data-text="Could you please repeat that a bit more slowly?">Could you please repeat that...</button>
+      </div>
+
+      <div class="voice-row">
+        <label for="voice-select" class="label">Voice</label>
+        <select id="voice-select"></select>
+      </div>
+
+      <div id="model-status-box" class="status-box hidden" aria-live="polite">
+        <div class="status-top">
+          <div class="status-left">
+            <span id="status-spinner" class="spinner hidden" aria-hidden="true"></span>
+            <span id="status-text">Ready</span>
+          </div>
+          <span id="status-meta" class="muted"></span>
+        </div>
+        <div id="progress-track" class="progress-track hidden">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="speed-section">
+        <div class="row-between">
+          <span class="label">Playback Speed</span>
+        </div>
+        <div class="speed-buttons" role="group" aria-label="Playback speed">
+          <button type="button" class="speed-btn" data-speed="0.5">0.5× Slow</button>
+          <button type="button" class="speed-btn" data-speed="0.75">0.75× Practice</button>
+          <button type="button" class="speed-btn active" data-speed="1">1.0× Normal</button>
+          <button type="button" class="speed-btn" data-speed="1.25">1.25× Fast</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="speak-btn" class="primary-btn">
+          <span id="btn-spinner" class="spinner spinner-light hidden" aria-hidden="true"></span>
+          <span id="speak-btn-text">Speak</span>
+        </button>
+        <button type="button" id="stop-btn" class="secondary-btn" disabled>Stop</button>
+        <a id="download-btn" class="secondary-btn hidden" download="pronunciation.wav">Download WAV</a>
+      </div>
+
+      <audio id="audio-player" class="audio-player hidden" controls></audio>
+    </section>
+
+    <section class="card history-card">
+      <div class="row-between">
+        <h2 class="section-title">Recent Phrases</h2>
+        <button type="button" id="clear-history-btn" class="text-btn">Clear</button>
+      </div>
+      <p id="history-empty" class="muted">Words you practice will appear here for quick replay.</p>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
