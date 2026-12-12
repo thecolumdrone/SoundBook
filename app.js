@@ -163,7 +163,19 @@ async function ensureKokoroLoaded() {
 
   kokoroLoadingPromise = (async () => {
     setStatus("Loading voice engine...", { indeterminate: true, spinning: true });
-    const { KokoroTTS } = await import(KOKORO_CDN);
+    const kokoroMod = await import(KOKORO_CDN);
+    const { KokoroTTS, env } = kokoroMod;
+
+    if (env?.backends?.onnx?.wasm) {
+      if (typeof SharedArrayBuffer !== "undefined" && window.crossOriginIsolated) {
+        env.backends.onnx.wasm.numThreads = isMobileDevice()
+          ? 2
+          : Math.min(4, navigator.hardwareConcurrency || 2);
+      } else {
+        env.backends.onnx.wasm.numThreads = 1;
+      }
+    }
+
     const gpuCheck = await detectWebGPU();
 
     let tts = null;
