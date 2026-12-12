@@ -104,7 +104,18 @@ function populateVoices() {
   }
 }
 
+function isMobileDevice() {
+  const ua = navigator.userAgent || "";
+  const isIOS =
+    /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  return isIOS || /Android/i.test(ua);
+}
+
 async function detectWebGPU() {
+  if (isMobileDevice()) {
+    return { supported: false, reason: "Mobile browser" };
+  }
   if (!("gpu" in navigator) || !navigator.gpu) {
     return { supported: false, reason: "WebGPU is not supported in this browser" };
   }
@@ -179,7 +190,8 @@ async function ensureKokoroLoaded() {
     }
 
     if (!tts) {
-      tts = await loadWithDevice(KokoroTTS, "wasm", "q8");
+      const wasmDtype = isMobileDevice() ? "q4" : "q8";
+      tts = await loadWithDevice(KokoroTTS, "wasm", wasmDtype);
       activeDevice = "wasm";
     }
 
