@@ -268,8 +268,10 @@ async function speakWithKokoro(text) {
     clearElapsedTimer();
     elapsedTimer = setInterval(updateGeneratingStatus, 100);
 
-    // Yield a frame so the browser paints the spinner before synthesis runs
-    await new Promise((resolve) => requestAnimationFrame(resolve));
+    // Yield past the next paint so mobile WebKit renders the spinner before synthesis runs
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => setTimeout(resolve, 60))
+    );
 
     const rawAudio = await tts.generate(text, { voice });
     clearElapsedTimer();
@@ -284,9 +286,6 @@ async function speakWithKokoro(text) {
     lastKokoroKey = cacheKey;
 
     setStatus(`Ready (${totalSecs}s)`, { meta: "Done" });
-    setTimeout(() => {
-      if (!isBusy) hideStatus();
-    }, 2400);
 
     playAudioUrl(lastAudioUrl);
   } catch (err) {
